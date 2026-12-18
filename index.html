@@ -7,6 +7,64 @@
 <title>Hello Baby 💗</title>
 
 <style>
+
+/* Father Animation */
+.father {
+    position: fixed;
+    bottom: 70px;
+    right: -180px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+}
+
+.father-character {
+    font-size: 100px;
+    animation: fatherMove 0.5s infinite alternate;
+}
+
+.father-message {
+    background: white;
+    color: #df75a5;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 5px 20px #e99abb55;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.father.show {
+    animation: fatherEnter 4s forwards;
+}
+
+@keyframes fatherEnter {
+    0% {
+        right: -180px;
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        right: 25%;
+        opacity: 1;
+    }
+}
+
+@keyframes fatherMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+}
+
+.father.talking .father-message {
+    opacity: 1;
+}
+ 
  .tree {
     position: absolute;
     left: 5%;
@@ -52,6 +110,15 @@
     padding: 0;
     box-sizing: border-box;
 }
+ 
+<!-- Father Character -->
+<div id="father" class="father">
+    <div class="father-character">👨🏻</div>
+    <div id="fatherMessage" class="father-message">
+        Hello Baba! ❤️
+    </div>
+</div>
+
 
 body {
     min-height: 100vh;
@@ -261,7 +328,7 @@ button:hover {
     }
 }
 </style>
-</head>
+ </head>
 
 <body>
 
@@ -303,6 +370,36 @@ button:hover {
 </div>
 
 <script>
+
+function fatherArrives() {
+
+    const father = document.getElementById("father");
+    const message = document.getElementById("fatherMessage");
+
+    // Father enters
+    father.classList.add("show");
+
+    // Father speaks after arriving
+    setTimeout(() => {
+
+        father.classList.add("talking");
+
+        message.innerHTML = "Hello Baba! Daddy loves you! ❤️";
+
+        // Voice
+        const speech = new SpeechSynthesisUtterance(
+            "Hello Baba! Daddy loves you!"
+        );
+
+        speech.lang = "en-US";
+        speech.rate = 0.85;
+        speech.pitch = 1.2;
+
+        window.speechSynthesis.speak(speech);
+
+    }, 4000);
+}
+ 
 let started = false;
 
 function startStory() {
@@ -336,7 +433,9 @@ function startStory() {
         speech.classList.add("show");
     }, 3500);
 }
-
+setTimeout(() => {
+    fatherArrives();
+}, 5000);
 // Floating hearts
 const emojis = ["💗", "💕", "🌸", "✨", "♡"];
 

@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Helloooo 💗</title>
+<title>Hello Baby 💗</title>
 
 <style>
 * {
@@ -15,128 +15,209 @@
 
 body {
     min-height: 100vh;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
     font-family: 'Trebuchet MS', sans-serif;
-    background: linear-gradient(
-        120deg,
-        #ffd6e7,
-        #e9d5ff,
-        #d2edff,
-        #ffe3ee
-    );
+    background: linear-gradient(135deg,
+        #ffd8e9, #e5d7ff, #d8f2ff);
     background-size: 300% 300%;
-    animation: backgroundMove 10s infinite alternate;
+    animation: bg 9s infinite alternate;
 }
 
-@keyframes backgroundMove {
-    from { background-position: 0% 50%; }
-    to { background-position: 100% 50%; }
+@keyframes bg {
+    to { background-position: 100% 100%; }
 }
 
-.container {
-    width: 90%;
-    max-width: 850px;
-    min-height: 430px;
-    padding: 35px;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 15px;
-    background: rgba(255,255,255,0.4);
-    backdrop-filter: blur(15px);
-    border: 2px solid rgba(255,255,255,0.7);
-    border-radius: 35px;
-    box-shadow: 0 20px 60px #a77ca833;
-}
-
-.message {
-    text-align: center;
-}
-
-.message h1 {
-    font-size: clamp(40px, 7vw, 75px);
-    color: #ed75a9;
-    text-shadow: 3px 4px 0 white;
-    animation: pop 2s infinite alternate;
-}
-
-.message p {
-    font-size: 20px;
-    color: #9c648a;
-    margin-top: 20px;
-}
-
-.message .love {
-    margin-top: 25px;
-    color: #ed75a9;
-    font-size: 28px;
-}
-
-@keyframes pop {
-    to { transform: scale(1.06); }
-}
-
-/* Girl character */
-.girl {
+.scene {
     position: relative;
-    font-size: 150px;
-    animation: float 3s ease-in-out infinite;
+    width: 100%;
+    max-width: 650px;
+    height: 570px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-}
-
-.hand {
-    display: inline-block;
+.title {
     position: absolute;
-    top: 5px;
-    right: -30px;
-    font-size: 65px;
-    transform-origin: 20% 80%;
-    animation: wave 1s infinite ease-in-out;
+    top: 20px;
+    text-align: center;
+    color: #e76fa5;
+    font-size: clamp(30px, 7vw, 48px);
+    text-shadow: 2px 3px white;
 }
 
-@keyframes wave {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(25deg); }
-    50% { transform: rotate(-15deg); }
-    75% { transform: rotate(25deg); }
+.subtitle {
+    position: absolute;
+    top: 80px;
+    color: #a56c9b;
+    font-size: 17px;
 }
 
-/* Floating decorations */
+/* House */
+.house {
+    position: relative;
+    width: 230px;
+    height: 290px;
+    margin-top: 110px;
+}
+
+.roof {
+    position: absolute;
+    top: -75px;
+    left: -25px;
+    width: 280px;
+    height: 100px;
+    background: #d88aab;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.wall {
+    position: absolute;
+    bottom: 0;
+    width: 230px;
+    height: 270px;
+    background: #fff1df;
+    border: 5px solid white;
+    border-radius: 8px;
+}
+
+/* Door */
+.door-frame {
+    position: absolute;
+    bottom: 0;
+    left: 63px;
+    width: 105px;
+    height: 190px;
+    background: #b47b83;
+    border: 5px solid white;
+    border-bottom: none;
+    perspective: 700px;
+    z-index: 5;
+}
+
+.door {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #c98599, #e7a9b8);
+    border: 4px solid #fff0e5;
+    transform-origin: left center;
+    transition: transform 1.8s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.door::before {
+    content: "♡";
+    font-size: 40px;
+    color: white;
+}
+
+.door::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 95px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: gold;
+}
+
+.door.open {
+    transform: rotateY(-115deg);
+}
+
+/* Baby */
+.baby {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    font-size: 105px;
+    z-index: 3;
+    opacity: 0;
+    transition: all 1.3s ease;
+}
+
+.baby.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+.baby-wave {
+    display: inline-block;
+    animation: babyWave 0.7s infinite;
+    transform-origin: 80% 80%;
+}
+
+@keyframes babyWave {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(35deg); }
+}
+
+/* Speech */
+.speech {
+    position: absolute;
+    top: 145px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    background: white;
+    color: #ec75a8;
+    padding: 14px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 25px;
+    box-shadow: 0 5px 20px #0002;
+    white-space: nowrap;
+    z-index: 10;
+    transition: 0.5s;
+}
+
+.speech.show {
+    transform: translateX(-50%) scale(1);
+}
+
+button {
+    position: absolute;
+    bottom: 5px;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    background: #e982ad;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #e982ad66;
+}
+
+button:hover {
+    background: #d65c91;
+    transform: scale(1.05);
+}
+
+/* Hearts */
 .heart {
     position: absolute;
     bottom: -30px;
-    color: #ff70a6;
-    animation: rise 7s linear infinite;
+    animation: floatUp 7s linear infinite;
     pointer-events: none;
 }
 
-@keyframes rise {
+@keyframes floatUp {
     to {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
 }
 
-@media(max-width: 600px) {
-    .container {
-        flex-direction: column-reverse;
-        padding: 25px;
-        min-height: 480px;
-    }
-
-    .girl {
-        font-size: 110px;
-    }
-
-    .hand {
-        font-size: 50px;
+@media(max-width: 500px) {
+    .scene {
+        transform: scale(.85);
     }
 }
 </style>
@@ -144,30 +225,79 @@ body {
 
 <body>
 
-<div class="container">
+<div class="scene">
 
-    <div class="message">
-        <h1>Helloooo!</h1>
-        <p>Hiii beautiful soul! 💗</p>
-        <div class="love">♡ Sending you love ♡</div>
+    <h1 class="title">Welcome to my home 💗</h1>
+    <p class="subtitle">A little surprise is waiting for you...</p>
+
+    <div class="house">
+
+        <div class="roof"></div>
+        <div class="wall"></div>
+
+        <div class="baby" id="baby">
+            👶🏻<span class="baby-wave">👋🏻</span>
+        </div>
+
+        <div class="door-frame">
+            <div class="door" id="door"></div>
+        </div>
+
     </div>
 
-    <div class="girl">
-        👩🏻
-        <span class="hand">👋🏻</span>
+    <div class="speech" id="speech">
+        Helloooo! 💕
     </div>
+
+    <button id="startBtn" onclick="startStory()">
+        Open the door 🚪
+    </button>
 
 </div>
 
 <script>
-const emojis = ["💗", "💕", "✨", "🌸", "♡"];
+let started = false;
 
-function createHeart() {
+function startStory() {
+    if (started) {
+        location.reload();
+        return;
+    }
+
+    started = true;
+
+    const door = document.getElementById("door");
+    const baby = document.getElementById("baby");
+    const speech = document.getElementById("speech");
+    const button = document.getElementById("startBtn");
+
+    button.innerText = "Opening... 💗";
+
+    // Door opens
+    setTimeout(() => {
+        door.classList.add("open");
+    }, 500);
+
+    // Baby appears
+    setTimeout(() => {
+        baby.classList.add("show");
+        button.innerText = "Say hello again ♡";
+    }, 2200);
+
+    // Baby says hello
+    setTimeout(() => {
+        speech.classList.add("show");
+    }, 3500);
+}
+
+// Floating hearts
+const emojis = ["💗", "💕", "🌸", "✨", "♡"];
+
+setInterval(() => {
     const heart = document.createElement("div");
     heart.className = "heart";
-    heart.innerHTML = emojis[
-        Math.floor(Math.random() * emojis.length)
-    ];
+    heart.innerText =
+        emojis[Math.floor(Math.random() * emojis.length)];
 
     heart.style.left = Math.random() * 100 + "vw";
     heart.style.fontSize = (15 + Math.random() * 20) + "px";
@@ -176,10 +306,10 @@ function createHeart() {
     document.body.appendChild(heart);
 
     setTimeout(() => heart.remove(), 10000);
-}
-
-setInterval(createHeart, 500);
+}, 500);
 </script>
 
 </body>
 </html>
+
+

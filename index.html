@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helloooo 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(
+        120deg,
+        #ffd6e7,
+        #e9d5ff,
+        #d2edff,
+        #ffe3ee
+    );
+    background-size: 300% 300%;
+    animation: backgroundMove 10s infinite alternate;
+}
+
+@keyframes backgroundMove {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    min-height: 430px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 35px;
+    box-shadow: 0 20px 60px #a77ca833;
+}
+
+.message {
+    text-align: center;
+}
+
+.message h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ed75a9;
+    text-shadow: 3px 4px 0 white;
+    animation: pop 2s infinite alternate;
+}
+
+.message p {
+    font-size: 20px;
+    color: #9c648a;
+    margin-top: 20px;
+}
+
+.message .love {
+    margin-top: 25px;
+    color: #ed75a9;
+    font-size: 28px;
+}
+
+@keyframes pop {
+    to { transform: scale(1.06); }
+}
+
+/* Girl character */
+.girl {
+    position: relative;
+    font-size: 150px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.hand {
+    display: inline-block;
+    position: absolute;
+    top: 5px;
+    right: -30px;
+    font-size: 65px;
+    transform-origin: 20% 80%;
+    animation: wave 1s infinite ease-in-out;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(25deg); }
+    50% { transform: rotate(-15deg); }
+    75% { transform: rotate(25deg); }
+}
+
+/* Floating decorations */
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff70a6;
+    animation: rise 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        flex-direction: column-reverse;
+        padding: 25px;
+        min-height: 480px;
+    }
+
+    .girl {
+        font-size: 110px;
+    }
+
+    .hand {
+        font-size: 50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="message">
+        <h1>Helloooo!</h1>
+        <p>Hiii beautiful soul! 💗</p>
+        <div class="love">♡ Sending you love ♡</div>
+    </div>
+
+    <div class="girl">
+        👩🏻
+        <span class="hand">👋🏻</span>
+    </div>
+
+</div>
+
+<script>
+const emojis = ["💗", "💕", "✨", "🌸", "♡"];
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = emojis[
+        Math.floor(Math.random() * emojis.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>

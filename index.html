@@ -7,6 +7,46 @@
 <title>Hello Baby 💗</title>
 
 <style>
+ .tree {
+    position: absolute;
+    left: 5%;
+    bottom: 90px;
+    text-align: center;
+    z-index: 2;
+    animation: treeMove 3s ease-in-out infinite;
+}
+
+.tree-top {
+    font-size: 85px;
+    filter: drop-shadow(2px 5px 5px #7773);
+}
+
+.tree-trunk {
+    font-size: 45px;
+    margin-top: -10px;
+}
+
+.tree-ground {
+    font-size: 35px;
+    margin-top: -15px;
+}
+
+@keyframes treeMove {
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+@media(max-width: 500px) {
+    .tree {
+        left: -5px;
+        transform: scale(.7);
+        transform-origin: bottom left;
+    }
+}   
 * {
     margin: 0;
     padding: 0;
@@ -229,10 +269,17 @@ button:hover {
 
     <h1 class="title">Welcome to my home 💗</h1>
     <p class="subtitle">A little surprise is waiting for you...</p>
+    <div class="tree">
+    <div class="tree-top">🌸🌳🌸</div>
+    <div class="tree-trunk">🪵</div>
+    <div class="tree-ground">🌿</div>
+</div>
+    
 
     <div class="house">
+        
 
-        <div class="roof"></div>
+ <div class="roof"></div>
         <div class="wall"></div>
 
         <div class="baby" id="baby">
